@@ -1,0 +1,186 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  AGENT
+  ADMIN
+}
+
+enum ListingType {
+  RENT
+  SALE
+}
+
+enum PropertyType {
+  HOUSE
+  APARTMENT
+  ROOM
+  STUDIO
+  COMMERCIAL
+  LAND
+}
+
+enum ListingStatus {
+  PENDING
+  ACTIVE
+  REJECTED
+  ARCHIVED
+}
+
+enum RentalDurationType {
+  NIGHTLY
+  WEEKLY
+  MONTHLY
+  YEARLY
+  FLEXIBLE
+}
+
+enum VerificationStatus {
+  NOT_SUBMITTED
+  PENDING
+  IDENTITY_REVIEWED
+  OWNERSHIP_REVIEWED
+  REJECTED
+}
+
+enum ReviewDecision {
+  APPROVE
+  REJECT
+}
+
+enum InquiryType {
+  QUESTION
+  VISIT
+  AVAILABILITY
+}
+
+enum InquiryStatus {
+  NEW
+  READ
+  ARCHIVED
+}
+
+model User {
+  id             String           @id @default(uuid())
+  email          String           @unique
+  passwordHash   String
+  firstName      String
+  lastName       String
+  phone          String?
+  language       String           @default("ht")
+  role           Role             @default(USER)
+  createdAt      DateTime         @default(now())
+  properties     Property[]
+  favorites      Favorite[]
+  sent           Inquiry[]        @relation("sent")
+  received       Inquiry[]        @relation("received")
+  listingReviews PropertyReview[]
+}
+
+model Property {
+  id                 String              @id @default(uuid())
+  ownerId            String
+  owner              User                @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  title              String
+  description        String              @default("")
+  listingType        ListingType
+  propertyType       PropertyType
+  price              Int
+  currency           String              @default("USD")
+  rentalDurationType RentalDurationType?
+  minimumStayDays    Int?
+  maximumStayDays    Int?
+  depositAmount      Int?
+  availableFrom      DateTime?
+  bedrooms           Int                 @default(0)
+  bathrooms          Int                 @default(0)
+  areaSqm            Float?
+  furnished          Boolean             @default(false)
+  amenities          String[]
+  department         String
+  commune            String
+  neighborhood       String?
+  latitude           Float?
+  longitude          Float?
+  available          Boolean             @default(true)
+  status             ListingStatus       @default(PENDING)
+  // Deprecated compatibility field. Do not use this as proof of ownership.
+  verified           Boolean             @default(false)
+  verificationStatus VerificationStatus  @default(NOT_SUBMITTED)
+  listingReviewedAt  DateTime?
+  reviewNote         String?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  images             PropertyImage[]
+  favorites          Favorite[]
+  inquiries          Inquiry[]
+  reviews            PropertyReview[]
+
+  @@index([status, listingType, propertyType])
+  @@index([department, commune])
+  @@index([price, currency])
+  @@index([rentalDurationType, availableFrom])
+  @@index([verificationStatus])
+}
+
+model PropertyImage {
+  id         String   @id @default(uuid())
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  key        String
+  position   Int      @default(0)
+  createdAt  DateTime @default(now())
+
+  @@index([propertyId])
+}
+
+model Favorite {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@unique([userId, propertyId])
+}
+
+model Inquiry {
+  id          String        @id @default(uuid())
+  propertyId  String
+  property    Property      @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  senderId    String
+  sender      User          @relation("sent", fields: [senderId], references: [id], onDelete: Cascade)
+  recipientId String
+  recipient   User          @relation("received", fields: [recipientId], references: [id], onDelete: Cascade)
+  type        InquiryType
+  message     String
+  phone       String?
+  status      InquiryStatus @default(NEW)
+  createdAt   DateTime      @default(now())
+
+  @@index([recipientId, status])
+  @@index([senderId])
+}
+
+// Append-only moderation history. Listing approval and owner verification are separate concepts.
+model PropertyReview {
+  id         String         @id @default(uuid())
+  propertyId String
+  property   Property       @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  reviewerId String
+  reviewer   User           @relation(fields: [reviewerId], references: [id], onDelete: Restrict)
+  decision   ReviewDecision
+  note       String?
+  createdAt  DateTime       @default(now())
+
+  @@index([propertyId, createdAt])
+  @@index([reviewerId, createdAt])
+}

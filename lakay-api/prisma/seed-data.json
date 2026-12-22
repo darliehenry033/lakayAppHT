@@ -1,0 +1,249 @@
+[
+ {
+  "title": "Modern family home with garden",
+  "description": "Spacious home on a quiet street with a walled garden, backup power and a large water tank.",
+  "listingType": "RENT",
+  "propertyType": "HOUSE",
+  "price": 1200,
+  "currency": "USD",
+  "bedrooms": 4,
+  "bathrooms": 3,
+  "areaSqm": 220,
+  "amenities": [
+   "Generator",
+   "Water tank",
+   "Security",
+   "Garden",
+   "Parking"
+  ],
+  "department": "Ouest",
+  "commune": "Pétion-Ville",
+  "latitude": 18.512,
+  "longitude": -72.285,
+  "verified": true
+ },
+ {
+  "title": "Bright 2-bedroom, central location",
+  "description": "Second-floor apartment with a balcony, close to shops and restaurants.",
+  "listingType": "RENT",
+  "propertyType": "APARTMENT",
+  "price": 750,
+  "currency": "USD",
+  "bedrooms": 2,
+  "bathrooms": 1,
+  "areaSqm": 85,
+  "amenities": [
+   "Generator",
+   "Wi-Fi",
+   "Security"
+  ],
+  "department": "Ouest",
+  "commune": "Pétion-Ville",
+  "latitude": 18.512,
+  "longitude": -72.285,
+  "verified": true
+ },
+ {
+  "title": "Furnished room on a quiet street",
+  "description": "Private furnished room in a family home. Suitable for a single professional.",
+  "listingType": "RENT",
+  "propertyType": "ROOM",
+  "price": 15000,
+  "currency": "HTG",
+  "bedrooms": 1,
+  "bathrooms": 1,
+  "areaSqm": 18,
+  "amenities": [
+   "Wi-Fi",
+   "Water tank"
+  ],
+  "department": "Ouest",
+  "commune": "Delmas",
+  "latitude": 18.545,
+  "longitude": -72.303,
+  "verified": false
+ },
+ {
+  "title": "Studio with solar power and Wi-Fi",
+  "description": "Compact studio with reliable solar electricity and fast internet.",
+  "listingType": "RENT",
+  "propertyType": "STUDIO",
+  "price": 450,
+  "currency": "USD",
+  "bedrooms": 1,
+  "bathrooms": 1,
+  "areaSqm": 32,
+  "amenities": [
+   "Solar",
+   "Wi-Fi",
+   "A/C"
+  ],
+  "department": "Ouest",
+  "commune": "Tabarre",
+  "latitude": 18.575,
+  "longitude": -72.265,
+  "verified": true
+ },
+ {
+  "title": "Colonial-style house near the old town",
+  "description": "Character house with high ceilings, a courtyard and room to extend.",
+  "listingType": "SALE",
+  "propertyType": "HOUSE",
+  "price": 185000,
+  "currency": "USD",
+  "bedrooms": 5,
+  "bathrooms": 3,
+  "areaSqm": 310,
+  "amenities": [
+   "Garden",
+   "Parking",
+   "Water tank"
+  ],
+  "department": "Nord",
+  "commune": "Cap-Haïtien",
+  "latitude": 19.759,
+  "longitude": -72.198,
+  "verified": true
+ },
+ {
+  "title": "Hillside lot with sea view",
+  "description": "Gently sloping 1,200 m² lot with a view of the bay. Road access.",
+  "listingType": "SALE",
+  "propertyType": "LAND",
+  "price": 42000,
+  "currency": "USD",
+  "bedrooms": 0,
+  "bathrooms": 0,
+  "areaSqm": 1200,
+  "amenities": [
+   "Sea view"
+  ],
+  "department": "Sud-Est",
+  "commune": "Jacmel",
+  "latitude": 18.234,
+  "longitude": -72.535,
+  "verified": false
+ },
+ {
+  "title": "2-bedroom apartment in the city centre",
+  "description": "Well-kept apartment within walking distance of the market.",
+  "listingType": "RENT",
+  "propertyType": "APARTMENT",
+  "price": 550,
+  "currency": "USD",
+  "bedrooms": 2,
+  "bathrooms": 1,
+  "areaSqm": 70,
+  "amenities": [
+   "Generator",
+   "Security"
+  ],
+  "department": "Nord",
+  "commune": "Cap-Haïtien",
+  "latitude": 19.759,
+  "longitude": -72.198,
+  "verified": false
+ },
+ {
+  "title": "Street-front shop space",
+  "description": "Ground-floor commercial unit on a busy road with a storage room at the back.",
+  "listingType": "RENT",
+  "propertyType": "COMMERCIAL",
+  "price": 300,
+  "currency": "USD",
+  "bedrooms": 0,
+  "bathrooms": 1,
+  "areaSqm": 60,
+  "amenities": [
+   "Water tank",
+   "Security"
+  ],
+  "department": "Sud",
+  "commune": "Les Cayes",
+  "latitude": 18.194,
+  "longitude": -73.751,
+  "verified": true
+ },
+ {
+  "title": "New 3-bedroom villa in a gated community",
+  "description": "Newly built villa in a cool mountain setting with 24-hour guard.",
+  "listingType": "SALE",
+  "propertyType": "HOUSE",
+  "price": 135000,
+  "currency": "USD",
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "areaSqm": 180,
+  "amenities": [
+   "Solar",
+   "Security",
+   "Garden",
+   "Water tank"
+  ],
+  "department": "Ouest",
+  "commune": "Kenscoff",
+  "latitude": 18.452,
+  "longitude": -72.283,
+  "verified": true
+ },
+ {
+  "title": "Investment apartment, 1 bedroom",
+  "description": "Currently rented. Good starting point for a diaspora investor.",
+  "listingType": "SALE",
+  "propertyType": "APARTMENT",
+  "price": 68000,
+  "currency": "USD",
+  "bedrooms": 1,
+  "bathrooms": 1,
+  "areaSqm": 48,
+  "amenities": [
+   "Parking",
+   "Generator"
+  ],
+  "department": "Ouest",
+  "commune": "Delmas",
+  "latitude": 18.545,
+  "longitude": -72.303,
+  "verified": false
+ },
+ {
+  "title": "Seaside house near the beach",
+  "description": "Airy house a short walk from the beach, with a shaded terrace.",
+  "listingType": "RENT",
+  "propertyType": "HOUSE",
+  "price": 900,
+  "currency": "USD",
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "areaSqm": 150,
+  "amenities": [
+   "Sea view",
+   "Garden",
+   "Solar"
+  ],
+  "department": "Sud-Est",
+  "commune": "Jacmel",
+  "latitude": 18.234,
+  "longitude": -72.535,
+  "verified": true
+ },
+ {
+  "title": "Student room near the university",
+  "description": "Simple, clean room for a student. Shared kitchen.",
+  "listingType": "RENT",
+  "propertyType": "ROOM",
+  "price": 12000,
+  "currency": "HTG",
+  "bedrooms": 1,
+  "bathrooms": 1,
+  "areaSqm": 15,
+  "amenities": [
+   "Wi-Fi"
+  ],
+  "department": "Artibonite",
+  "commune": "Gonaïves",
+  "latitude": 19.447,
+  "longitude": -72.689,
+  "verified": false
+ }
+]
